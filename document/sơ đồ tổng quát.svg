@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <defs>
+    <!-- Soft shadows -->
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <!-- Arrow markers -->
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6D28D9"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1280" height="760" fill="#F8FAFC" rx="12"/>
+  <rect x="16" y="16" width="1248" height="728" fill="none" stroke="#E2E8F0" stroke-width="1" rx="10"/>
+
+  <!-- Header -->
+  <text x="40" y="54" font-size="24" font-weight="700" fill="#0F172A">WareGuard Edge — Kiến trúc Hệ thống &amp; Vận hành MLOps</text>
+  <text x="40" y="78" font-size="13.5" fill="#475569">Giám sát an toàn kho vận thời gian thực trên CPU phổ thông · ByteTrack + Polygon ROI · ONNX INT8 PTQ · Active Learning</text>
+
+  <!-- SLA Pills top-right -->
+  <g transform="translate(880, 38)">
+    <rect x="0" y="0" width="114" height="32" rx="16" fill="#CCFBF1" stroke="#5EEAD4"/>
+    <text x="57" y="20" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F766E">≥15–20 FPS CPU</text>
+    <rect x="124" y="0" width="108" height="32" rx="16" fill="#EDE9FE" stroke="#C4B5FD"/>
+    <text x="178" y="20" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6D28D9">Cooldown 30s</text>
+    <rect x="242" y="0" width="116" height="32" rx="16" fill="#FEF3C7" stroke="#FCD34D"/>
+    <text x="300" y="20" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B45309">Zero-Leak Split</text>
+  </g>
+
+  <!-- ==================== LAYER 1: INGESTION ==================== -->
+  <rect x="40" y="110" width="230" height="340" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="40" y="110" width="230" height="38" rx="12" fill="#2563EB"/>
+  <rect x="40" y="136" width="230" height="12" fill="#2563EB"/>
+  <text x="155" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">1. INGESTION LAYER</text>
+
+  <!-- Box: Video Sources -->
+  <rect x="58" y="170" width="194" height="74" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="155" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">Nguồn Video Hiện trường</text>
+  <text x="155" y="213" text-anchor="middle" font-size="11" fill="#475569">RTSP / NVR / MP4 / Webcam</text>
+  <text x="155" y="230" text-anchor="middle" font-size="10.5" fill="#64748B">Multi-cam config (cameras.yaml)</text>
+
+  <!-- Arrow inside L1 -->
+  <line x1="155" y1="244" x2="155" y2="274" stroke="#475569" stroke-width="1.8" marker-end="url(#arrowSlate)"/>
+
+  <!-- Box: Reader Thread -->
+  <rect x="58" y="278" width="194" height="84" rx="8" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="155" y="302" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">Reader Thread (Producer)</text>
+  <text x="155" y="321" text-anchor="middle" font-size="11" fill="#475569">Ring Buffer (maxsize = 2)</text>
+  <text x="155" y="338" text-anchor="middle" font-size="10.5" fill="#DC2626" font-weight="600">Drop stale frames → Zero lag</text>
+  <text x="155" y="353" text-anchor="middle" font-size="10" fill="#64748B">Evidence buffer: 5s pre + 5s post</text>
+
+  <!-- Note at bottom of L1 -->
+  <rect x="58" y="378" width="194" height="54" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-dasharray="4 3"/>
+  <text x="155" y="399" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1E40AF">Multi-Source Data Stack</text>
+  <text x="155" y="415" text-anchor="middle" font-size="9.8" fill="#1E3A8A">NVIDIA PhysicalAI + Construction-PPE</text>
+
+  <!-- ==================== LAYER 2: EDGE INFERENCE ENGINE ==================== -->
+  <rect x="305" y="110" width="540" height="340" rx="12" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.5"/>
+  <rect x="305" y="110" width="540" height="38" rx="12" fill="#0F766E"/>
+  <rect x="305" y="136" width="540" height="12" fill="#0F766E"/>
+  <text x="575" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">2. EDGE INFERENCE &amp; EVENT ENGINE (CPU WORKER)</text>
+
+  <!-- Box: Preprocess -->
+  <rect x="325" y="176" width="110" height="90" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="380" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#115E59">Preprocess</text>
+  <text x="380" y="226" text-anchor="middle" font-size="10.5" fill="#475569">Letterbox 640</text>
+  <text x="380" y="242" text-anchor="middle" font-size="10.5" fill="#475569">Normalize</text>
+  <text x="380" y="257" text-anchor="middle" font-size="9.8" fill="#64748B">NumPy / OpenCV</text>
+
+  <!-- Box: Detector -->
+  <rect x="462" y="170" width="176" height="102" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6" filter="url(#cardShadow)"/>
+  <text x="550" y="194" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F766E">ONNX Runtime (CPU)</text>
+  <text x="550" y="213" text-anchor="middle" font-size="11" font-weight="600" fill="#0F172A">YOLOv11n INT8 (PTQ)</text>
+  <text x="550" y="230" text-anchor="middle" font-size="10.3" fill="#475569">Fallback: YOLO-World zero-shot</text>
+  <rect x="478" y="240" width="144" height="22" rx="4" fill="#CCFBF1"/>
+  <text x="550" y="255" text-anchor="middle" font-size="9.8" font-weight="600" fill="#115E59">intra_op_threads = physical cores</text>
+
+  <!-- Box: ByteTrack -->
+  <rect x="665" y="176" width="158" height="90" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="744" y="203" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115E59">ByteTrack</text>
+  <text x="744" y="222" text-anchor="middle" font-size="10.5" fill="#475569">Kalman + IoU matching</text>
+  <text x="744" y="238" text-anchor="middle" font-size="10.5" fill="#475569">Giữ Track ID qua che khuất</text>
+  <text x="744" y="254" text-anchor="middle" font-size="9.8" fill="#64748B">person · forklift · helmet</text>
+
+  <!-- Box: ROI State Machine -->
+  <rect x="325" y="302" width="498" height="92" rx="8" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.4" filter="url(#cardShadow)"/>
+  <text x="574" y="324" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115E59">Polygon ROI &amp; Temporal Event State Machine (roi_zones.yaml)</text>
+
+  <!-- Mini state pills inside ROI box -->
+  <g transform="translate(345, 340)">
+    <rect x="0" y="0" width="96" height="36" rx="6" fill="#E2E8F0"/>
+    <text x="48" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E293B">ENTER</text>
+    <text x="48" y="29" text-anchor="middle" font-size="9" fill="#475569">Chân trong đa giác</text>
+
+    <line x1="96" y1="18" x2="120" y2="18" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+
+    <rect x="124" y="0" width="108" height="36" rx="6" fill="#FEF3C7" stroke="#FCD34D"/>
+    <text x="178" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">DWELL / CHECK</text>
+    <text x="178" y="29" text-anchor="middle" font-size="9" fill="#B45309">&gt; 3s PPE | &gt; 0.5s Near-miss</text>
+
+    <line x1="232" y1="18" x2="256" y2="18" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+
+    <rect x="260" y="0" width="96" height="36" rx="6" fill="#FEE2E2" stroke="#FCA5A5"/>
+    <text x="308" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">TRIGGER</text>
+    <text x="308" y="29" text-anchor="middle" font-size="9" fill="#B91C1C">Event JSON + Clip</text>
+
+    <line x1="356" y1="18" x2="380" y2="18" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+
+    <rect x="384" y="0" width="76" height="36" rx="6" fill="#EDE9FE" stroke="#C4B5FD"/>
+    <text x="422" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#5B21B6">COOLDOWN</text>
+    <text x="422" y="29" text-anchor="middle" font-size="9" fill="#6D28D9">Khóa lặp 30s</text>
+  </g>
+
+  <!-- Hot-reload config badge -->
+  <text x="574" y="422" text-anchor="middle" font-size="10.5" fill="#0F766E" font-weight="600">Observability: effective_fps · inference_p50 / p95 ms · RAM RSS · dropped_frame_ratio</text>
+
+  <!-- Internal arrows L2 -->
+  <line x1="435" y1="221" x2="458" y2="221" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+  <line x1="638" y1="221" x2="661" y2="221" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+  <path d="M 744 266 L 744 298" fill="none" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arrowTeal)"/>
+
+  <!-- Connection L1 -> L2 -->
+  <path d="M 252 320 L 288 320 L 288 221 L 321 221" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrowSlate)"/>
+
+  <!-- ==================== LAYER 3: SERVING, ALERTING & UI ==================== -->
+  <rect x="880" y="110" width="360" height="340" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <rect x="880" y="110" width="360" height="38" rx="12" fill="#6D28D9"/>
+  <rect x="880" y="136" width="360" height="12" fill="#6D28D9"/>
+  <text x="1060" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">3. SERVING, ALERTING &amp; UI</text>
+
+  <!-- Box: FastAPI + WebSocket -->
+  <rect x="900" y="170" width="152" height="90" rx="8" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="976" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#5B21B6">FastAPI + WS</text>
+  <text x="976" y="216" text-anchor="middle" font-size="10.2" fill="#475569">/ws/stream/{cam_id}</text>
+  <text x="976" y="232" text-anchor="middle" font-size="10.2" fill="#475569">/api/events</text>
+  <text x="976" y="248" text-anchor="middle" font-size="10.2" fill="#475569">/api/health (SLA)</text>
+
+  <!-- Box: Dashboard UI -->
+  <rect x="1070" y="170" width="150" height="90" rx="8" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="1145" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#5B21B6">Dashboard UI</text>
+  <text x="1145" y="216" text-anchor="middle" font-size="10.2" fill="#475569">• Live Monitor</text>
+  <text x="1145" y="232" text-anchor="middle" font-size="10.2" fill="#475569">• Benchmark &amp; KPI</text>
+  <text x="1145" y="248" text-anchor="middle" font-size="10.2" fill="#475569">• AL Review Queue</text>
+
+  <!-- Box: Event Store -->
+  <rect x="900" y="294" width="152" height="82" rx="8" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="976" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#5B21B6">Event Store</text>
+  <text x="976" y="340" text-anchor="middle" font-size="10.2" fill="#475569">SQLite / PostgreSQL</text>
+  <text x="976" y="357" text-anchor="middle" font-size="10" fill="#64748B">Clip MP4 + Event JSON</text>
+
+  <!-- Box: Alert Dispatcher -->
+  <rect x="1070" y="294" width="150" height="82" rx="8" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="1145" y="320" text-anchor="middle" font-size="12" font-weight="700" fill="#5B21B6">Alert Dispatcher</text>
+  <text x="1145" y="340" text-anchor="middle" font-size="10.2" fill="#475569">Telegram / Zalo / Webhook</text>
+  <text x="1145" y="357" text-anchor="middle" font-size="10" fill="#64748B">Gửi bất đồng bộ (Async)</text>
+
+  <!-- Docker note -->
+  <rect x="900" y="394" width="320" height="36" rx="6" fill="#EDE9FE" stroke="#C4B5FD" stroke-dasharray="4 3"/>
+  <text x="1060" y="416" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5B21B6">Đóng gói Docker Compose · Mount volume ./storage</text>
+
+  <!-- Internal arrows L3 -->
+  <line x1="1052" y1="215" x2="1066" y2="215" stroke="#6D28D9" stroke-width="1.8" marker-end="url(#arrowPurple)"/>
+
+  <!-- Connection L2 -> L3 -->
+  <path d="M 823 348 L 862 348 L 862 215 L 896 215" fill="none" stroke="#6D28D9" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <path d="M 823 348 L 896 348" fill="none" stroke="#6D28D9" stroke-width="1.8" marker-end="url(#arrowPurple)"/>
+  <path d="M 862 348 L 862 335 L 1066 335" fill="none" stroke="#6D28D9" stroke-width="0" />
+  <path d="M 1052 335 L 1066 335" fill="none" stroke="#6D28D9" stroke-width="1.8" marker-end="url(#arrowPurple)"/>
+
+  <!-- ==================== LAYER 4: ACTIVE LEARNING & MLOPS LOOP ==================== -->
+  <rect x="40" y="492" width="1200" height="178" rx="12" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.5"/>
+  <rect x="40" y="492" width="1200" height="36" rx="12" fill="#D97706"/>
+  <rect x="40" y="516" width="1200" height="12" fill="#D97706"/>
+  <text x="640" y="515" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">4. DATA-CENTRIC ACTIVE LEARNING &amp; CONTINUOUS OPTIMIZATION LOOP</text>
+
+  <!-- 5 boxes horizontally -->
+  <!-- AL1: Miner -->
+  <rect x="64" y="548" width="198" height="96" rx="8" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.3" filter="url(#cardShadow)"/>
+  <text x="163" y="574" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">Hard-case Miner</text>
+  <text x="163" y="594" text-anchor="middle" font-size="10.3" fill="#475569">conf ∈ [0.25, 0.55]</text>
+  <text x="163" y="610" text-anchor="middle" font-size="10.3" fill="#475569">ID Switch trong vùng ROI</text>
+  <text x="163" y="626" text-anchor="middle" font-size="10" fill="#B45309">False Positive từ UI</text>
+
+  <!-- AL2: Deduplicator -->
+  <rect x="302" y="548" width="186" height="96" rx="8" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.3" filter="url(#cardShadow)"/>
+  <text x="395" y="574" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">Deduplication Gate</text>
+  <text x="395" y="595" text-anchor="middle" font-size="10.3" fill="#475569">pHash / Cosine Embedding</text>
+  <text x="395" y="613" text-anchor="middle" font-size="10.3" fill="#475569">Loại bỏ frame trùng góc</text>
+  <text x="395" y="629" text-anchor="middle" font-size="10" fill="#64748B">Chống tràn kho dữ liệu</text>
+
+  <!-- AL3: Review Queue / Relabel -->
+  <rect x="528" y="548" width="198" height="96" rx="8" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.3" filter="url(#cardShadow)"/>
+  <text x="627" y="574" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">Review Queue &amp; Relabel</text>
+  <text x="627" y="595" text-anchor="middle" font-size="10.3" fill="#475569">Ảnh + Pseudo-labels (YOLO)</text>
+  <text x="627" y="613" text-anchor="middle" font-size="10.3" fill="#475569">Đẩy sang CVAT / UI duyệt</text>
+  <text x="627" y="629" text-anchor="middle" font-size="10" fill="#64748B">Gắn cờ uncertain / blurred</text>
+
+  <!-- AL4: Re-train + Quantize -->
+  <rect x="766" y="548" width="204" height="96" rx="8" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.3" filter="url(#cardShadow)"/>
+  <text x="868" y="574" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">Retrain &amp; Optimize</text>
+  <text x="868" y="595" text-anchor="middle" font-size="10.3" fill="#475569">YOLOv11n Fine-tune (v+1)</text>
+  <text x="868" y="613" text-anchor="middle" font-size="10.3" fill="#475569">Export ONNX → PTQ INT8</text>
+  <text x="868" y="629" text-anchor="middle" font-size="10" fill="#64748B">Calibration set đa nguồn</text>
+
+  <!-- AL5: Registry & Gate -->
+  <rect x="1010" y="548" width="206" height="96" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6" filter="url(#cardShadow)"/>
+  <text x="1113" y="574" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">Registry &amp; Quality Gate</text>
+  <text x="1113" y="595" text-anchor="middle" font-size="10.3" fill="#475569">run_benchmark.py</text>
+  <text x="1113" y="613" text-anchor="middle" font-size="10.3" fill="#475569">mAP · Event Recall · FPS</text>
+  <text x="1113" y="629" text-anchor="middle" font-size="10" fill="#0F766E" font-weight="600">Đạt SLA → Production</text>
+
+  <!-- Internal arrows L4 -->
+  <line x1="262" y1="596" x2="298" y2="596" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+  <line x1="488" y1="596" x2="524" y2="596" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+  <line x1="726" y1="596" x2="762" y2="596" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+  <line x1="970" y1="596" x2="1006" y2="596" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+  <!-- Dashed feedback: Detector / Tracker -> Miner -->
+  <path d="M 510 272 L 510 288 L 288 288 L 288 472 L 163 472 L 163 544" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrowAmber)"/>
+  <rect x="298" y="460" width="176" height="22" rx="4" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="386" y="475" text-anchor="middle" font-size="10" font-weight="600" fill="#B45309">Mine low-conf &amp; ID switches</text>
+
+  <!-- Dashed feedback: UI FP feedback -> Miner -->
+  <path d="M 1185 260 L 1185 278 L 1252 278 L 1252 472 L 195 472" fill="none" stroke="#D97706" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+  <!-- Dashed feedback: Registry -> Detector (Zero-downtime model swap) -->
+  <path d="M 1113 548 L 1113 466 L 550 466 L 550 276" fill="none" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrowTeal)"/>
+  <rect x="740" y="455" width="214" height="22" rx="4" fill="#F0FDFA" stroke="#5EEAD4"/>
+  <text x="847" y="470" text-anchor="middle" font-size="10" font-weight="600" fill="#0F766E">Zero-downtime model swap (ONNX INT8)</text>
+
+  <!-- ==================== FOOTER LEGEND ==================== -->
+  <g transform="translate(40, 696)">
+    <line x1="0" y1="10" x2="34" y2="10" stroke="#475569" stroke-width="2" marker-end="url(#arrowSlate)"/>
+    <text x="44" y="14" font-size="11.5" fill="#334155">Luồng dữ liệu &amp; sự kiện thời gian thực</text>
+
+    <line x1="290" y1="10" x2="324" y2="10" stroke="#D97706" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowAmber)"/>
+    <text x="334" y="14" font-size="11.5" fill="#334155">Thu thập ca biên (Active Learning Mining)</text>
+
+    <line x1="600" y1="10" x2="634" y2="10" stroke="#0F766E" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrowTeal)"/>
+    <text x="644" y="14" font-size="11.5" fill="#334155">Triển khai model mới sau Benchmark Gate</text>
+
+    <text x="1200" y="14" text-anchor="end" font-size="11" fill="#64748B">WareGuard Edge Architecture · CPU-first MLOps Blueprint</text>
+  </g>
+</svg>

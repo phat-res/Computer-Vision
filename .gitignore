@@ -1,0 +1,17 @@
+# Datasets & caches
+data/
+*.zip
+*.tar
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Models & outputs
+*.pt
+*.onnx
+runs/
+storage/
