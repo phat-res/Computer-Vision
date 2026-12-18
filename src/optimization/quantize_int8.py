@@ -65,6 +65,7 @@ def export_and_quantize(weights_pt: Path, calib_dir: Path, out_int8: Path, width
         quant_format=QuantFormat.QDQ,
         weight_type=QuantType.QInt8,
         activation_type=QuantType.QUInt8,
+        op_types_to_quantize=["Conv"],
     )
     print(f"Exported INT8 ONNX: {out_int8} ({round(out_int8.stat().st_size / (1024 * 1024), 2)} MB)")
     return out_int8

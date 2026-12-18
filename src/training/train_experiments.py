@@ -39,7 +39,7 @@ def train_one(model_name: str, data_yaml: str, project_dir: Path, hyp: dict) -> 
     results = model.train(data=data_yaml, project=str(project_dir), name=run_name, exist_ok=True, **hyp)
     elapsed_sec = round(time.perf_counter() - t0, 2)
 
-    best_pt = project_dir / run_name / "weights" / "best.pt"
+    best_pt = Path(model.trainer.save_dir) / "weights" / "best.pt"
     val_res = YOLO(str(best_pt)).val(data=data_yaml, imgsz=hyp["imgsz"], verbose=False)
     names = val_res.names
     per_class_recall = {
