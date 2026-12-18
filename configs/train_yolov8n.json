@@ -1,0 +1,46 @@
+{
+  "model": "yolov8n.pt",
+  "data": "data/data_training/data.yaml",
+  "project": "runs/train",
+  "name": "yolov8n_official",
+  "hyperparameters": {
+    "imgsz": 832,
+    "epochs": 120,
+    "patience": 25,
+    "batch": 32,
+    "optimizer": "AdamW",
+    "lr0": 0.0015,
+    "lrf": 0.01,
+    "weight_decay": 0.0005,
+    "dropout": 0.0,
+    "box": 7.5,
+    "cls": 0.65,
+    "dfl": 1.5,
+    "mosaic": 0.8,
+    "close_mosaic": 15,
+    "mixup": 0.0,
+    "copy_paste": 0.0,
+    "flipud": 0.0,
+    "hsv_h": 0.01,
+    "hsv_s": 0.4,
+    "hsv_v": 0.3
+  },
+  "online_albumentations": {
+    "enabled": true,
+    "min_visibility": 0.40,
+    "image_compression_p": 0.40,
+    "motion_blur_p": 0.25,
+    "brightness_contrast_p": 0.40,
+    "gamma_p": 0.30,
+    "iso_noise_p": 0.20,
+    "coarse_dropout_p": 0.25
+  },
+  "export_int8": {
+    "enabled": true,
+    "calib_dir": "data/calibration",
+    "width": 960,
+    "height": 544,
+    "output": "runs/yolov8n_int8.onnx"
+  },
+  "summary_output": "runs/yolov8n_official_summary.json"
+}

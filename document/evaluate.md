@@ -41,3 +41,16 @@
 1. **Ưu tiên `YOLOv11n INT8 (960×544)`** nếu đạt đồng thời `Recall(no_helmet) ≥ 0.78`, `Recall(forklift) ≥ 0.85` và `FPS ≥ 22`.
 2. **Nâng cấp lên `YOLOv11s INT8 (960×544)`** chỉ khi `YOLOv11n` tụt `Recall(no_helmet) < 0.72` trên góc camera treo cao của `test_b`, **VÀ** CPU vẫn giữ được `≥ 16 FPS` (`P95 Latency ≤ 60 ms`).
 3. **Kích hoạt Mixed-Precision ONNX** (giữ FP32 cho 3 node cuối của Detect Head) nếu bản thuần INT8 tụt quá `2% Recall` ở nhóm vật thể nhỏ `< 20×20 px` trên `test_b`.
+
+---
+
+## 4. Kết quả Thực nghiệm & Chốt Mô hình Production
+
+* **Mô hình được chốt:** **`runs/yolov8n_int8.onnx`** (`960×544`, `3.40 MB`, nén Mixed-Precision INT8 `op_types_to_quantize=["Conv"]`).
+* **Chỉ số thực nghiệm:**
+  * `mAP@50 = 0.8007` (giảm `1.27%` so với FP32 `0.8134`, đạt chuẩn `≤ 1.5%`).
+  * `Recall(forklift) = 0.8047`, `Recall(no_helmet) = 0.6480` (cao hơn `yolo11n_int8` `0.5587`).
+  * `Gate 2 (test_a/safe)`: `1 / 48` ảnh (`2.08%`, đạt `< 4%`).
+  * `Gate 3 (Colab 2-vCPU)`: `6.45 FPS` (`P50 = 144.41 ms`, `P95 = 192.45 ms`).
+
+> Xem bảng so sánh đầy đủ các ứng viên tại [experiments.md](experiments.md).

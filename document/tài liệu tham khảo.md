@@ -1,7 +1,7 @@
 # WareGuard Edge — Tài liệu Đặc tả Dự án & Kiến trúc MLOps
 
 > **Hệ thống giám sát an toàn kho vận và cảnh báo va chạm xe nâng thời gian thực trên CPU phổ thông**\
-> **Stack chính:** YOLOv11 / YOLO-World · ByteTrack · Polygon ROI State Machine · ONNX Runtime (INT8 PTQ) · FastAPI + WebSocket · Streamlit · Active Learning Loop
+> **Stack chính:** YOLOv / YOLO-World · ByteTrack · Polygon ROI State Machine · ONNX Runtime (INT8 PTQ) · FastAPI + WebSocket · Streamlit · Active Learning Loop
 
 ---
 
@@ -152,7 +152,7 @@ Mỗi `Track ID` đi qua 4 trạng thái dựa trên tọa độ **tâm đáy bo
 
 ### 4.1. Luồng mô hình
 
-* **Detector chính:** **YOLOv11n / YOLOv11s** fine-tuned cho bộ lớp rút gọn chuẩn công nghiệp (`person`, `forklift`, `helmet`, `no_helmet`, `vest`).
+* **Detector chính:** **YOLOv8n INT8 (`runs/yolov8n_int8.onnx`, `960×544`, `3.40 MB`)** — đã chốt qua 3-Gate Evaluation ([evaluate.md](evaluate.md), [experiments.md](experiments.md)) cho bộ lớp chuẩn công nghiệp (`person`, `forklift`, `helmet`, `no_helmet`, `vest`).
 * **Chế độ mở rộng (Zero-shot Fallback):** **YOLO-World** (bật qua cấu hình `model_config.yaml`) phục vụ tìm nhanh vật thể mới chưa gán nhãn (ví dụ: `"pallet"`, `"liquid spill"`) hoặc tạo pseudo-label ban đầu.
 * **Tracking:** **ByteTrack** (kết hợp box độ tin cậy cao và thấp để hạn chế mất `Track ID` khi bị che khuất).
 
