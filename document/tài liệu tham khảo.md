@@ -143,7 +143,7 @@ Mỗi `Track ID` đi qua 4 trạng thái dựa trên tọa độ **tâm đáy bo
 
 ### 3.3. Biện pháp kỹ thuật giảm Domain Drift
 
-* **Domain Augmentation sát CCTV:** Tập trung mô phỏng nén H.264/RTSP artifacts, ngược sáng/đổi gamma ca đêm, motion blur do xe nâng chạy nhanh, và Random Erasing mô phỏng che khuất bởi kệ hàng/cột kho.
+* **Domain Augmentation sát CCTV:** Tập trung mô phỏng nén H.264/RTSP artifacts, ngược sáng/đổi gamma ca đêm, motion blur do xe nâng chạy nhanh, và Random Erasing mô phỏng che khuất bởi kệ hàng/cột kho (chi tiết công thức định lượng & tham số xem tại [data_augmentation.md](data_augmentation.md) và [training.md](training.md)).
 * **Theo dõi Drift khi vận hành:** Ghi log liên tục `low_conf_rate` (`conf ∈ [0.25, 0.55]`) theo từng camera. Khi tỷ lệ này tăng bất thường so với baseline trên Test B → cảnh báo camera bị lệch góc, mờ bụi hoặc đổi ánh sáng và kích hoạt Active Learning.
 
 ---

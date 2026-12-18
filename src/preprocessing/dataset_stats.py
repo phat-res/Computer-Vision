@@ -17,6 +17,7 @@ def scan_yolo_split(split_dir_img: Path, split_dir_lbl: Path) -> dict:
     sources = Counter()
     resolutions = Counter()
     cls_counts = Counter()
+    bbox_sizes = Counter()
     empty_lbls = 0
 
     for p in imgs:
@@ -32,8 +33,13 @@ def scan_yolo_split(split_dir_img: Path, split_dir_lbl: Path) -> dict:
             if not lines:
                 empty_lbls += 1
             for ln in lines:
-                cid = int(ln.split()[0])
+                parts = ln.split()
+                cid = int(parts[0])
                 cls_counts[NAMES.get(cid, str(cid))] += 1
+                if len(parts) >= 5:
+                    area = float(parts[3]) * float(parts[4])
+                    bucket = "small" if area < 0.0025 else ("medium" if area < 0.0225 else "large")
+                    bbox_sizes[bucket] += 1
 
     return {
         "images": len(imgs),
@@ -42,6 +48,7 @@ def scan_yolo_split(split_dir_img: Path, split_dir_lbl: Path) -> dict:
         "empty_labels": empty_lbls,
         "total_boxes": sum(cls_counts.values()),
         "class_boxes": dict(cls_counts),
+        "bbox_size_dist": dict(bbox_sizes),
         "top_resolutions": [(f"{w}x{h}", c) for (w, h), c in resolutions.most_common(5)],
     }
 
