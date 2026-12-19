@@ -1,0 +1,19 @@
+{
+  "config": "configs/train_yolov8n.json",
+  "best_weights": "/content/drive/MyDrive/cv/Computer-Vision/runs/detect/runs/train/yolov8n_official/weights/best.pt",
+  "int8_onnx": "runs/yolov8n_int8.onnx",
+  "train_time_sec": 2675.6,
+  "metrics_fp32": {
+    "mAP50": 0.8606,
+    "mAP50_95": 0.6402,
+    "precision": 0.9189,
+    "recall": 0.8013,
+    "per_class_recall": {
+      "person": 0.8447,
+      "forklift": 0.7988,
+      "helmet": 0.8112,
+      "no_helmet": 0.6425,
+      "vest": 0.9096
+    }
+  }
+}

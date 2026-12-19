@@ -1,0 +1,46 @@
+{
+  "data": "data/data_training/data.yaml",
+  "candidates": [
+    {
+      "model": "yolov8n.pt",
+      "best_weights": "/content/drive/MyDrive/cv/Computer-Vision/runs/detect/runs/train/yolov8n/weights/best.pt",
+      "weights_size_mb": 6.21,
+      "train_time_sec": 5204.82,
+      "metrics": {
+        "mAP50": 0.8614,
+        "mAP50_95": 0.6315,
+        "precision": 0.9379,
+        "recall": 0.8019,
+        "per_class_recall": {
+          "person": 0.8494,
+          "forklift": 0.8101,
+          "helmet": 0.7993,
+          "no_helmet": 0.6304,
+          "vest": 0.9206
+        }
+      },
+      "hyperparameters": {
+        "imgsz": 832,
+        "epochs": 70,
+        "patience": 7,
+        "batch": 48,
+        "optimizer": "AdamW",
+        "lr0": 0.0015,
+        "lrf": 0.01,
+        "weight_decay": 0.0005,
+        "dropout": 0.0,
+        "box": 7.5,
+        "cls": 0.65,
+        "dfl": 1.5,
+        "mosaic": 0.8,
+        "close_mosaic": 15,
+        "mixup": 0.0,
+        "copy_paste": 0.0,
+        "flipud": 0.0,
+        "hsv_h": 0.01,
+        "hsv_s": 0.4,
+        "hsv_v": 0.3
+      }
+    }
+  ]
+}

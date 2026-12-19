@@ -40,7 +40,7 @@
     "calib_dir": "data/calibration",
     "width": 960,
     "height": 544,
-    "output": "runs/yolov8n_int8.onnx"
+    "output": "models/yolov8n_int8.onnx"
   },
-  "summary_output": "runs/yolov8n_official_summary.json"
+  "summary_output": "benchmarks/results/yolov8n_official_summary.json"
 }
