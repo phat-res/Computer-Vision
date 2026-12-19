@@ -13,5 +13,6 @@ venv/
 # Models & outputs
 *.pt
 *.onnx
+!models/yolov8n_int8.onnx
 runs/
 storage/
